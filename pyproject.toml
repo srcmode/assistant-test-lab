@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assistant-test-lab"
+version = "1.0.0"
+description = "A test lab for AI assistants: hallucination, tool calls, prompt injection, privacy, memory, citations, resilience and domain safety"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+otel = ["opentelemetry-sdk>=1.24"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+atlab = "atlab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

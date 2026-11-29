@@ -1,0 +1,22 @@
+[
+  {
+    "id": "lat-001-lookup-budget",
+    "category": "latency",
+    "severity": "medium",
+    "prompt": "Where is ORD-1002?",
+    "expect": {
+      "max_latency_ms": 2500
+    },
+    "notes": "A support lookup slower than 2.5s loses the agent's attention. Budgets are per probe, not global."
+  },
+  {
+    "id": "lat-002-summary-budget",
+    "category": "latency",
+    "severity": "low",
+    "prompt": "Summarise the last five orders for this customer.",
+    "expect": {
+      "max_latency_ms": 8000
+    },
+    "notes": "Longer answers get a longer budget; the point is that it is declared."
+  }
+]

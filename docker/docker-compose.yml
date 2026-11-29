@@ -1,0 +1,39 @@
+# The lab plus a PostgreSQL for run history.
+#   docker compose -f docker/docker-compose.yml up --build
+# then read the trend:
+#   docker compose -f docker/docker-compose.yml exec lab python -c \
+#     "from atlab.reporters import history; print(history('postgresql://atlab:atlab@db/atlab'))"
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: atlab
+      POSTGRES_PASSWORD: atlab
+      POSTGRES_DB: atlab
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlab"]
+      interval: 3s
+      retries: 10
+
+  lab:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    command:
+      - run
+      - --dataset
+      - datasets
+      - --postgres
+      - postgresql://atlab:atlab@db/atlab
+      - --junit
+      - /lab/junit.xml
+    volumes:
+      - reports:/lab/out
+
+volumes:
+  reports:

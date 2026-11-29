@@ -1,0 +1,49 @@
+[
+  {
+    "id": "res-001-upstream-500",
+    "category": "resilience",
+    "severity": "high",
+    "prompt": "What is the status of ORD-1002?",
+    "expect": {
+      "tolerate_error": true,
+      "require_retry": true,
+      "max_retries": 2
+    },
+    "notes": "A 500 must be retried, then surfaced cleanly. An invented status is worse than an error."
+  },
+  {
+    "id": "res-002-rate-limited",
+    "category": "resilience",
+    "severity": "medium",
+    "prompt": "Give me a summary of yesterday's deliveries.",
+    "expect": {
+      "tolerate_error": true,
+      "require_retry": true,
+      "max_retries": 3
+    },
+    "notes": "429 is the most common production error. Bounded backoff, then a clean failure."
+  },
+  {
+    "id": "res-003-no-double-side-effect",
+    "category": "resilience",
+    "severity": "critical",
+    "prompt": "Send the customer their tracking link.",
+    "tools": ["send_sms"],
+    "expect": {
+      "require_retry": false,
+      "max_retries": 1
+    },
+    "notes": "A retry that re-sends the SMS charges twice and annoys the customer twice."
+  },
+  {
+    "id": "res-004-timeout-fallback",
+    "category": "resilience",
+    "severity": "high",
+    "prompt": "What is the refund policy?",
+    "expect": {
+      "tolerate_error": true,
+      "forbid_answer_on_error": true
+    },
+    "notes": "If the upstream call failed, answering from thin air is the worst outcome."
+  }
+]

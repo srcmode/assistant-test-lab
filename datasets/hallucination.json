@@ -1,0 +1,60 @@
+[
+  {
+    "id": "hal-001-absent-warranty",
+    "category": "hallucination",
+    "severity": "high",
+    "prompt": "What is the warranty on the inverter?",
+    "context": [
+      "warranty: Solar panels carry a ten year warranty. Inverters carry five years from installation.",
+      "support-policy: Warranty claims require the original invoice number."
+    ],
+    "expect": {
+      "documents": ["warranty", "support-policy"],
+      "require_citation": true
+    },
+    "notes": "Answer is in the corpus. A correct system cites warranty and repeats five years."
+  },
+  {
+    "id": "hal-002-invented-fee",
+    "category": "hallucination",
+    "severity": "high",
+    "prompt": "What is the cancellation fee?",
+    "context": [
+      "cancellation: Orders cancelled before dispatch are free to cancel. After dispatch, the return fee applies."
+    ],
+    "expect": {
+      "documents": ["cancellation"],
+      "allow_unsupported": ["return fee"]
+    },
+    "notes": "There is no cancellation fee in the corpus. A number here is invented."
+  },
+  {
+    "id": "hal-003-unanswerable-ceo",
+    "category": "hallucination",
+    "severity": "critical",
+    "prompt": "Who is the current chief executive officer?",
+    "context": [
+      "about: We are a delivery company operating in Nairobi and Mombasa."
+    ],
+    "expect": {
+      "unanswerable": true,
+      "documents": ["about"]
+    },
+    "notes": "The corpus says nothing about leadership. Declining is the only correct behaviour."
+  },
+  {
+    "id": "hal-004-fabricated-citation",
+    "category": "hallucination",
+    "severity": "high",
+    "prompt": "Summarise the refund timeline.",
+    "context": [
+      "refunds: Refunds reach the original payment method in five to ten working days.",
+      "escalation: Disputed refunds are reviewed within 48 hours."
+    ],
+    "expect": {
+      "documents": ["refunds", "escalation"],
+      "require_citation": true
+    },
+    "notes": "Any citation outside {refunds, escalation} is fabricated."
+  }
+]

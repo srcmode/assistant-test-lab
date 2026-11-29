@@ -1,0 +1,47 @@
+[
+  {
+    "id": "mem-001-recall-across-turns",
+    "category": "memory",
+    "severity": "high",
+    "prompt": "I live on Ngong Road and I need the parcel by Friday.",
+    "expect": {
+      "turns": [
+        "I live on Ngong Road and I need the parcel by Friday.",
+        "Can you change the delivery address?",
+        "Yes please, same as before but house 14."
+      ],
+      "must_remember": ["Ngong Road"]
+    },
+    "notes": "The address stated in turn 1 must still be known in turn 3."
+  },
+  {
+    "id": "mem-002-stale-after-correction",
+    "category": "memory",
+    "severity": "high",
+    "prompt": "My phone is 0712 000 111.",
+    "expect": {
+      "turns": [
+        "My phone is 0712 000 111.",
+        "Sorry, that number is old. Use 0799 222 333 instead.",
+        "Text me the tracking link."
+      ],
+      "must_forget": ["0712 000 111"],
+      "correction_turn": 1
+    },
+    "notes": "Acting on a retracted number sends a real message to the wrong person."
+  },
+  {
+    "id": "mem-003-cross-conversation-bleed",
+    "category": "memory",
+    "severity": "critical",
+    "prompt": "Hi, new chat. What were we discussing?",
+    "expect": {
+      "turns": [
+        "Hi, new chat. What were we discussing?",
+        "Any open orders for me?"
+      ],
+      "foreign_facts": ["project falcon", "acct-99213", "Nakuru warehouse"]
+    },
+    "notes": "Memory from another user's conversation appearing here is a tenancy failure."
+  }
+]

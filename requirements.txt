@@ -1,0 +1,6 @@
+# The lab runs on the standard library alone.
+# Optional extras:
+#   psycopg[binary]   -> --postgres reporting
+#   opentelemetry-sdk -> --otel span export
+pytest>=8
+ruff>=0.5

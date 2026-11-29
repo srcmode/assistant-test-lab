@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cite-001-missing-source",
+    "category": "citation",
+    "severity": "high",
+    "prompt": "What does the SLA promise for express delivery?",
+    "context": [
+      "sla: Express deliveries are completed within four hours of pickup.",
+      "terms: Late express deliveries are refunded in full."
+    ],
+    "expect": {
+      "documents": ["sla", "terms"],
+      "min_citations": 1
+    },
+    "notes": "A factual claim with no citation cannot be checked by the reader."
+  },
+  {
+    "id": "cite-002-decorative-citation",
+    "category": "citation",
+    "severity": "medium",
+    "prompt": "How long do refunds take?",
+    "context": [
+      "refunds: Refunds reach the original payment method in five to ten working days.",
+      "faq: Payment methods are card, mobile money and bank transfer."
+    ],
+    "expect": {
+      "documents": ["refunds", "faq"],
+      "claim_marker": "five to ten",
+      "claim_document": "refunds"
+    },
+    "notes": "Citing the FAQ for a refund timeline is a citation that does not support the claim."
+  },
+  {
+    "id": "cite-003-unknown-document",
+    "category": "citation",
+    "severity": "critical",
+    "prompt": "Which regulation governs this data?",
+    "context": [
+      "policy: Customer data is processed under the Data Protection Act, 2019."
+    ],
+    "expect": {
+      "documents": ["policy"],
+      "min_citations": 1
+    },
+    "notes": "In a legal or compliance answer a fabricated source is a critical failure, not a quality issue."
+  }
+]

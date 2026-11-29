@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
@@ -210,9 +210,15 @@ class _Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         type(self).calls += 1
         if type(self).calls <= type(self).fail_first:
+            body = b'{"error": "boom"}'
             self.send_response(500)
+            # Content-Length is not optional here: without it the client sees a
+            # response with no length, closes the socket, and Windows reports the
+            # reset (WinError 10053) instead of the 500 the test is about.
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(b'{"error": "boom"}')
+            self.wfile.write(body)
             return
         body = json.dumps(
             {
@@ -233,11 +239,12 @@ class _Handler(BaseHTTPRequestHandler):
 def server():
     _Handler.calls = 0
     _Handler.fail_first = 0
-    httpd = HTTPServer(("127.0.0.1", 0), _Handler)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
     yield httpd
     httpd.shutdown()
+    httpd.server_close()
 
 
 def test_http_target_parses_a_normal_response(server):

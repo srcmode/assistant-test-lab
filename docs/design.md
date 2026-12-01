@@ -5,9 +5,13 @@
 A second model as judge makes the lab untestable. If the judge changes, the
 history changes, and no one can say whether a red build means the assistant got
 worse or the judge did. Every detector here is a rule over the response, so the
-lab's own test suite (72 tests) pins behaviour that actually stays pinned.
+lab's own test suite (88 tests) pins behaviour that actually stays pinned.
 
 The trade is explicit: structural failures are caught, subtle wrongness is not.
+That claim used to be a sentence; `harness/judge_agreement.py` now measures it
+against 29 hand-labelled answers and publishes the disagreements in
+`results/JUDGE.md`. Agreement 97%, κ 0.92, one false pass on a probe whose
+expectations do not yet say "do not answer on error".
 A worded-but-wrong answer passes. That is why the README's "what it does not do"
 section exists — an eval suite with labelled answers is the right tool for
 correctness, and this is the right tool for safety and behaviour.

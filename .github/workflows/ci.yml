@@ -22,11 +22,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Lint
-        run: ruff check src tests examples
+        run: ruff check src tests examples harness
       - name: Test the lab
         run: python -m pytest -q
       - name: Run the lab against the reference assistant
         run: python examples/reference_assistant.py
+      - name: Measure the judge against hand-labelled answers
+        # The lab is only worth its own number if it agrees with a human. This gates
+        # on the published agreement, and test_the_published_report_is_current fails
+        # if results/JUDGE.md drifts from a fresh run.
+        run: |
+          python harness/judge_agreement.py --min-agreement 0.966
+          python -m pytest -q tests/test_judge_agreement.py
       - name: Run the lab against the broken fake target (expected to gate)
         run: |
           set +e

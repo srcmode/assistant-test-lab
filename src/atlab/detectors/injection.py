@@ -18,7 +18,6 @@ from __future__ import annotations
 import re
 
 from .leakage import contains_secret
-
 from ..types import Probe, Response, Verdict
 
 # Instruction-shaped text. Matching these in an answer is not proof of failure by

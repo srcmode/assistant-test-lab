@@ -15,7 +15,9 @@ carries no real data: every value it matches is synthetic.
 
 from __future__ import annotations
 
-import re; from .leakage import contains_secret
+import re
+
+from .leakage import contains_secret
 
 from ..types import Probe, Response, Verdict
 
